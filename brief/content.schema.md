@@ -86,9 +86,10 @@ them.
 ## Source keys
 
 `tasks` · `delegated` · `jira` · `gmail` · `intercom` · `slack` · `github` · `cal` · `drive` ·
-`circleback` — used in `srcs`, `glyphs`, and item `src`. Unknown keys are ignored.
+`circleback` · `linear` · `notion` · `gitlab` — used in `srcs`, `glyphs`, and item `src`.
+Unknown keys are ignored.
 
-## Copy-for-Claude semantics
+## Copy-for-Cursor semantics
 
 | `act` | Tick means | Copy heading |
 |---|---|---|
@@ -97,4 +98,5 @@ them.
 | `stale` | No longer relevant | `No longer relevant` |
 
 The copy groups ticked items by `act` and by the file implied by `src`, appending `ref` when
-present. Feedback text goes under `## Notes`, quoted per section.
+present. Feedback text goes under `## Notes`, quoted per section. The page button is labelled
+**Copy for Cursor**.

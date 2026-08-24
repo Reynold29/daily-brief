@@ -4,10 +4,11 @@ __pycache__/
 .venv/
 venv/
 
-# Build output
-/briefs/
+# Build output — keep the page template and dated archive
 *.html
+!brief/shell.html
 !brief/examples/*.html
+!briefs/*.html
 
 # Local state
 content.json

@@ -12,8 +12,8 @@
   ],
   "vault": "YOUR_VAULT_NAME",
   "hero": {
-    "src": "https://api.nga.gov/iiif/0b9cefb5-0000-0000-0000-000000000000/full/!1600,1600/0/default.jpg",
-    "fallback_src": "https://api.nga.gov/iiif/0b9cefb5-0000-0000-0000-000000000000/full/!800,800/0/default.jpg",
+    "src": "https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/!1600,1600/0/default.jpg",
+    "fallback_src": "https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/!800,800/0/default.jpg",
     "bg_tint": "#2E3B36"
   },
   "push": {

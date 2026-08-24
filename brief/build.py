@@ -7,11 +7,10 @@ Design lives here and in shell.html. Content lives in content.json.
 Never paste the font base64 into a prompt or read fraunces-600.b64 into context;
 this script substitutes it from disk.
 """
-import html, json, pathlib, re, sys, urllib.parse
+import html, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SEED_BASE = "https://claude.ai/new?q="
-SEED_TAIL = "&surface=cowork&composer=mini"
+REPO_BLOB = "https://github.com/Reynold29/daily-brief/blob/main"
 
 # ---------------------------------------------------------------- source icons
 _S = 'xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"'
@@ -25,20 +24,26 @@ GLYPH = {
     "drive": f'<svg {_S}><path d="m12 2 8.5 14.75H3.5Z"/><path d="m8.5 16.75 3.5 5.5 7-5.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>',
     "circleback": f'<svg {_S}><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3Z"/><path d="M8 9h8M8 13h8M8 17h4" stroke="#fff" stroke-width="1.6"/></svg>',
     "obsidian": f'<svg {_S}><path d="M12 2c3 2.5 4 5.5 3.5 8-1 3.5-4.5 5-5 8.5-.5 3 1 4.5 1 4.5-4-1.5-6-5-5.5-9 .5-4 4-7 6-12Z"/></svg>',
+    "linear": f'<svg {_S}><path d="M4 16 16 4h4v4L8 20H4z"/></svg>',
+    "notion": f'<svg {_S}><path d="M6 4h10l2 16H8L6 4zm3 3 1.2 11M14 7v11"/></svg>',
+    "gitlab": f'<svg {_S}><path d="m12 21 8-6-2.5-8L12 9 6.5 7 4 15z"/></svg>',
 }
 
 # short label + glyph key + default deep link for each source
 SRC = {
-    "tasks": ("TASKS.md", "obsidian", "obsidian://open?vault={vault}&file=TASKS.md"),
-    "delegated": ("DELEGATED.md", "obsidian", "obsidian://open?vault={vault}&file=DELEGATED.md"),
-    "jira": ("Jira", "jira", "https://your-jira.atlassian.net/jira/your-work"),
+    "tasks": ("TASKS.md", "obsidian", REPO_BLOB + "/state/TASKS.md"),
+    "delegated": ("DELEGATED.md", "obsidian", REPO_BLOB + "/state/DELEGATED.md"),
+    "jira": ("Jira", "jira", "https://start.atlassian.com"),
     "gmail": ("Gmail", "gmail", "https://mail.google.com/mail/u/0/#inbox"),
-    "intercom": ("Intercom", "intercom", "https://app.intercom.com/a/apps/your-app/inbox"),
+    "intercom": ("Intercom", "intercom", "https://app.intercom.com/a/inbox"),
     "slack": ("Slack", "slack", "https://app.slack.com/client"),
     "github": ("GitHub", "github", "https://github.com/pulls/review-requested"),
     "cal": ("Calendar", "cal", "https://calendar.google.com/calendar/r/day/{y}/{m}/{d}"),
     "drive": ("Drive", "drive", "https://drive.google.com/drive/recent"),
     "circleback": ("Circleback", "circleback", "https://app.circleback.ai/meetings"),
+    "linear": ("Linear", "linear", "https://linear.app"),
+    "notion": ("Notion", "notion", "https://www.notion.so"),
+    "gitlab": ("GitLab", "gitlab", "https://gitlab.com/dashboard"),
 }
 
 
@@ -48,7 +53,8 @@ def e(s):
 
 
 def seed(text):
-    return SEED_BASE + urllib.parse.quote(text or "", safe="") + SEED_TAIL
+    """Raw work-order text. The page copies it for a new Cursor chat."""
+    return text or ""
 
 
 # ---------------------------------------------------------------- components
